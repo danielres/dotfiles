@@ -152,10 +152,15 @@
     # };
   };
 
-  # hardware.tuxedo-rs = {
-  #   enable = true;
-  #   tailor-gui.enable = true;
-  # };
+  # needed by tuxedo-rs
+  nixpkgs.config.permittedInsecurePackages = [
+    "electron-39.8.10"
+  ];
+
+  hardware.tuxedo-rs = {
+    enable = true;
+    tailor-gui.enable = true;
+  };
 
   # users.users.daniel.extraGroups = [ "input" ]; # read real keyboards
   users.groups.uinput.members = [ "daniel" ];

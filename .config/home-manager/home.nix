@@ -269,7 +269,6 @@
     television
     tldr
     tree-sitter
-    tuxedo-rs
     unzip
     valent # Kde connect built on gnome
     vectorcode
