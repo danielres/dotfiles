@@ -169,6 +169,7 @@
 
   home.packages = with pkgs; [
     ack
+    ast-grep
     audacity
     bat
     # bat-extras.core
