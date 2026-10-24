@@ -1,0 +1,8 @@
+id: liveview-split-keyword-assigns
+valid:
+  - "socket = socket |> assign(foo: foo)"
+  - "socket = assign(socket, foo: foo)"
+  - "socket = assign(socket, [foo: foo, bar: bar])"
+invalid:
+  - "socket = assign(socket, foo: foo, bar: bar, baz: baz)"
+  - "socket = socket |> assign(foo: foo, bar: bar, baz: baz)"

@@ -1,0 +1,16 @@
+id: liveview-normalize-literal-assign
+snapshots:
+  socket = assign(socket, :page_title_form, form):
+    fixed: 'socket = socket |> assign(page_title_form: form)'
+    labels:
+    - source: socket = assign(socket, :page_title_form, form)
+      style: primary
+      start: 0
+      end: 47
+  socket = socket |> assign(:page_title_form, form):
+    fixed: 'socket = socket |> assign(page_title_form: form)'
+    labels:
+    - source: socket = socket |> assign(:page_title_form, form)
+      style: primary
+      start: 0
+      end: 49

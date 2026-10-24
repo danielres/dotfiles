@@ -1,0 +1,84 @@
+id: liveview-split-keyword-assigns
+snapshots:
+  'socket = assign(socket, foo: foo)':
+    fixed: |-
+      socket =
+        socket
+        |> assign(foo: foo)
+    labels:
+    - source: 'socket = assign(socket, foo: foo)'
+      style: primary
+      start: 0
+      end: 33
+    - source: '(socket, foo: foo)'
+      style: secondary
+      start: 15
+      end: 33
+    - source: 'foo: foo'
+      style: secondary
+      start: 24
+      end: 32
+  'socket = assign(socket, foo: foo, bar: bar, baz: baz)':
+    fixed: |-
+      socket =
+        socket
+        |> assign(foo: foo)
+        |> assign(bar: bar)
+        |> assign(baz: baz)
+    labels:
+    - source: 'socket = assign(socket, foo: foo, bar: bar, baz: baz)'
+      style: primary
+      start: 0
+      end: 53
+    - source: 'foo: foo, bar: bar, baz: baz'
+      style: secondary
+      start: 24
+      end: 52
+    - source: 'bar: bar'
+      style: secondary
+      start: 34
+      end: 42
+    - source: 'foo: foo'
+      style: secondary
+      start: 24
+      end: 32
+    - source: '(socket, foo: foo, bar: bar, baz: baz)'
+      style: secondary
+      start: 15
+      end: 53
+    - source: 'foo: foo, bar: bar, baz: baz'
+      style: secondary
+      start: 24
+      end: 52
+  'socket = socket |> assign(foo: foo, bar: bar, baz: baz)':
+    fixed: |-
+      socket =
+        socket
+        |> assign(foo: foo)
+        |> assign(bar: bar)
+        |> assign(baz: baz)
+    labels:
+    - source: 'socket = socket |> assign(foo: foo, bar: bar, baz: baz)'
+      style: primary
+      start: 0
+      end: 55
+    - source: 'foo: foo, bar: bar, baz: baz'
+      style: secondary
+      start: 26
+      end: 54
+    - source: 'bar: bar'
+      style: secondary
+      start: 36
+      end: 44
+    - source: 'foo: foo'
+      style: secondary
+      start: 26
+      end: 34
+    - source: '(foo: foo, bar: bar, baz: baz)'
+      style: secondary
+      start: 25
+      end: 55
+    - source: 'foo: foo, bar: bar, baz: baz'
+      style: secondary
+      start: 26
+      end: 54

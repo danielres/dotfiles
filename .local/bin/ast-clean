@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bin_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+rules_dir="$bin_dir/ast-clean-rules/rules"
+project_dir=$PWD
+
+usage() {
+  printf 'Usage: ast-clean [--run]\n'
+}
+
+apply_fixes=false
+
+case "${1:-}" in
+  "")
+    ;;
+  --run)
+    apply_fixes=true
+    shift
+    ;;
+  -h|--help)
+    usage
+    exit 0
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
+
+if (($# > 0)); then
+  usage >&2
+  exit 2
+fi
+
+if [[ ! -d "$rules_dir" ]]; then
+  printf 'ast-clean: rules directory not found: %s\n' "$rules_dir" >&2
+  exit 1
+fi
+
+shopt -s nullglob
+rules=("$rules_dir"/*.yml)
+
+if ((${#rules[@]} == 0)); then
+  printf 'ast-clean: no rules found in: %s\n' "$rules_dir" >&2
+  exit 1
+fi
+
+scan_rules() {
+  local rule
+  local -a scan_args=("$@")
+
+  for rule in "${rules[@]}"; do
+    ast-grep scan \
+      --rule "$rule" \
+      --color=always \
+      "${scan_args[@]}" \
+      .
+  done
+}
+
+printf 'ast-clean: scanning %s\n' "$project_dir"
+
+if [[ "$apply_fixes" == true ]]; then
+  scan_rules --update-all
+  scan_rules --update-all
+  printf 'ast-clean: final verification scan\n'
+fi
+
+scan_rules
+printf 'ast-clean: scan complete\n'
+
+if [[ "$apply_fixes" == false ]]; then
+  printf '\nTo apply changes, run as:\n  ast-clean --run\n\n'
+fi

@@ -1,0 +1,23 @@
+id: liveview-normalize-literal-assign
+language: Elixir
+severity: warning
+message: Pipe the socket into a keyword assign.
+note: Dynamic assign keys are intentionally left unchanged.
+files:
+  - lib/lex_web/live/**/*.ex
+rule:
+  any:
+    - pattern: $SOCKET = assign($SOCKET, $KEY, $VALUE)
+    - pattern: $SOCKET = $SOCKET |> assign($KEY, $VALUE)
+constraints:
+  SOCKET:
+    regex: "^[a-z_][a-zA-Z0-9_]*$"
+  KEY:
+    regex: "^:[a-z_][a-zA-Z0-9_]*[!?]?$"
+transform:
+  KEYWORD:
+    replace:
+      source: $KEY
+      replace: "^:(?<NAME>.+)$"
+      by: "$NAME:"
+fix: $SOCKET = $SOCKET |> assign($KEYWORD $VALUE)

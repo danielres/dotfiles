@@ -1,0 +1,48 @@
+id: liveview-split-keyword-assigns
+language: Elixir
+severity: warning
+message: Use one keyword assign per pipeline stage.
+files:
+  - lib/lex_web/live/**/*.ex
+rule:
+  all:
+    - any:
+        - pattern: $SOCKET = assign($SOCKET, $$$ARGS)
+        - pattern: $SOCKET = $SOCKET |> assign($$$ARGS)
+    - has:
+        all:
+          - kind: pair
+          - inside:
+              kind: keywords
+          - precedes:
+              kind: pair
+              stopBy: end
+        stopBy: end
+    - has:
+        all:
+          - pattern: $KEYWORDS
+          - kind: keywords
+          - inside:
+              kind: arguments
+        stopBy: end
+constraints:
+  SOCKET:
+    regex: "^[a-z_][a-zA-Z0-9_]*$"
+transform:
+  PIPELINE:
+    rewrite:
+      source: $KEYWORDS
+      rewriters:
+        - keyword-pair-to-assign
+      joinBy: "\n|> "
+fix: |-
+  $SOCKET =
+    $SOCKET
+    |> $PIPELINE
+rewriters:
+  - id: keyword-pair-to-assign
+    rule:
+      all:
+        - pattern: $PAIR
+        - kind: pair
+    fix: assign($PAIR)

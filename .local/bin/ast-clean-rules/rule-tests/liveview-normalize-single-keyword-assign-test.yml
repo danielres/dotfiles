@@ -1,0 +1,11 @@
+id: liveview-normalize-single-keyword-assign
+valid:
+  - "socket = socket |> assign(foo: foo)"
+  - "socket = socket |> assign(foo: foo, bar: bar)"
+  - socket = assign(socket, key, value)
+invalid:
+  - "socket = assign(socket, foo: foo)"
+  - |
+    socket =
+      socket
+      |> assign(foo: foo)

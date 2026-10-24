@@ -1,0 +1,18 @@
+id: liveview-explicit-noreply-socket
+language: Elixir
+severity: warning
+message: Rebind the updated socket before returning {:noreply, socket}.
+note: Prefer an explicit socket pipeline followed by {:noreply, socket}.
+files:
+  - lib/lex_web/live/**/*.ex
+rule:
+  pattern: "{:noreply, assign($SOCKET, $$$ASSIGNS)}"
+constraints:
+  SOCKET:
+    regex: "^[a-z_][a-zA-Z0-9_]*$"
+fix: |-
+  $SOCKET =
+    $SOCKET
+    |> assign($$$ASSIGNS)
+
+  {:noreply, $SOCKET}

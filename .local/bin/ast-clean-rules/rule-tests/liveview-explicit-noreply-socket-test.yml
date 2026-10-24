@@ -1,0 +1,21 @@
+id: liveview-explicit-noreply-socket
+valid:
+  - |
+    def handle_event("open", _params, socket) do
+      socket = assign(socket, :open, true)
+      {:noreply, socket}
+    end
+  - |
+    def handle_event("open", _params, socket) do
+      socket = update(socket, :open, &(!&1))
+      {:noreply, socket}
+    end
+invalid:
+  - |
+    def handle_event("open", _params, socket) do
+      {:noreply, assign(socket, :open, true)}
+    end
+  - |
+    def handle_event("load", _params, socket) do
+      {:noreply, assign(socket, page: page, pages: pages)}
+    end
