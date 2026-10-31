@@ -13,6 +13,19 @@
 2. Drop to direct domain or resource calls when the workflow is unusual, multi-step, or not naturally form-shaped.
 3. Prefer `scope: scope` when the surrounding code already uses that pattern.
 4. Keep related Ash-facing collaborators API-consistent when they belong to one flow family.
+5. When a resource declares its domain with `domain: MyApp.SomeDomain`, let generic Ash operations infer it instead of repeating the `domain:` option.
+6. Pass `domain:` explicitly only when selecting or overriding the domain is genuinely required.
+
+## Validation And Guards
+
+1. Treat Ash actions and resource constraints as the validation boundary for domain input.
+2. Do not duplicate Ash type validation with repetitive guards on domain facade functions.
+3. Use guards primarily for meaningful clause selection and control flow, not as a second validation layer.
+4. Avoid guards such as `when is_binary(id)` when the value is passed directly into an Ash query or action that already owns its type contract.
+5. Keep a guard when it distinguishes meaningful function clauses, prevents unsafe work before Ash receives the value, or expresses an invariant that Ash does not enforce.
+6. Prefer structured Ash errors over converting invalid input into a `FunctionClauseError`.
+7. Parse transport-specific input at the boundary, then let the domain action validate the resulting value.
+8. Review wrapper guards critically: if removing one preserves behavior while improving the error path, remove it.
 
 ## Common Failure Modes
 

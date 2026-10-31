@@ -10,6 +10,16 @@
 
 2. The agent is forbidden from running git commands that change repo state (e.g. git add, git commit, git reset, git restore, git checkout, git rebase, git merge, git cherry-pick, git clean, git stash, git push) unless I explicitly instruct it to run that specific command.
 
+# Project toolchains
+
+1. Before running project commands, check for a repository-local toolchain or environment and prefer it over ambient executables.
+
+2. For projects using devenv, use executables from `.devenv/profile/bin/` (for example, `.devenv/profile/bin/mix` and `.devenv/profile/bin/pnpm`) or run commands inside `devenv shell`.
+
+3. Do not mix ambient and project-local Erlang, Elixir, Node.js, or package-manager versions. Version mismatches can invalidate or corrupt cached build artifacts and cause repeated recompilation.
+
+4. Do not delete build caches to address unexpected recompilation before verifying that the active executable and runtime versions match the project's local toolchain.
+
 # Critically Important (highest priority)
 
 - Follow user directives verbatim. Do not expand scope or “improve” unless explicitly requested.

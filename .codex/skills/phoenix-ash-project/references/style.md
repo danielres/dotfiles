@@ -31,6 +31,21 @@
 12. Treat required context as a direct dependency, not as optional configuration.
 13. Prefer normal arguments over `opts` when the caller must always supply a value.
 
+## Facade Boundaries
+
+1. Callers should depend on the nearest public parent module instead of reaching into its nested implementation modules.
+2. Keep nested modules private to their feature boundary when a small parent-module facade can expose the required operation.
+3. Alias the stable parent namespace at call sites and add focused forwarding functions there when needed.
+4. For example, prefer `alias MyAppWeb.RoomLive.Timer` with `Timer.render_button(assigns)` forwarding to `Timer.Button.render(assigns)` over aliasing or calling `MyAppWeb.RoomLive.Timer.Button` directly.
+5. Reach for a nested module directly only when it is intentionally a separate public API rather than an implementation detail.
+6. Use the nearest meaningful public owner as the facade; facades may form a hierarchy rather than routing every operation through the root namespace.
+7. Keep operations on the root facade when they belong to the root concept or genuinely coordinate multiple sibling concepts.
+8. When a child concept develops substantial behavior, state, queries, or lifecycle, treat its module as an intentional public sub-facade instead of adding forwarding functions to the root merely to hide it.
+9. Let that sub-facade own the complete concept-specific operation, including its validation, related lookups, transactions, and notifications; do not leave callers to assemble the orchestration around a moved persistence call.
+10. Continue to hide nested implementation modules behind the nearest public facade: prefer `Ideas.destroy/2` over both `Rooms.destroy_idea/2` and direct calls to modules such as `Ideas.Persistence`.
+11. At call sites, use the shortest unambiguous qualification: use `Ideas.destroy/2` when the alias is clear, or `Rooms.Ideas.destroy/2` when a local `Ideas` module makes the shorter name ambiguous.
+12. Promote a child module to a public sub-facade because it represents a stable domain boundary, not merely because the root module has become long.
+
 ## Local Readability
 
 1. Rebind frequently used values locally when it keeps the main lines of logic shorter and easier to scan.
@@ -39,6 +54,18 @@
 4. Prefer direct conditionals over negated ones when they read more naturally, for example `if page == nil` over `if page != nil` when the missing-case branch is the clearer entry point.
 5. In LiveView handlers, prefer rebinding repeated assigns like `current_scope`, `tz`, `event_form`, or `event_publications` before the main branch or pipeline.
 6. Prefer one local `socket = ...` build step over mixing repeated `socket.assigns...` access inside branches.
+7. When updating several assigns, prefer one `assign/3` pipeline step per assign, followed by a separate return tuple. This keeps each state change legible in the code and independently reversible in diffs. For example:
+
+   ```elixir
+   socket =
+     socket
+     |> assign(:page, page)
+     |> assign(:page_title, title_from_slug(slug))
+
+   {:noreply, socket}
+   ```
+
+8. Avoid compressing several assign changes into an inline return such as `{:noreply, assign(socket, page: page, page_title: page_title)}` when the expanded pipeline communicates the individual changes more clearly.
 
 ## Left-To-Right Flow
 
@@ -96,6 +123,14 @@
 15.3. avoid names that hide whether the check reads the current request scope or the current resource record
 16. Prefer names that match the actual input shape, not just the conceptual domain.
 17. Avoid names that imply a different kind of input than the function actually accepts.
+18. When a module repeatedly references children of one application namespace, alias the nearest meaningful parent namespace and qualify the children through it instead of repeating the full application prefix.
+19. For example, prefer `alias MyApp.Rooms` with `Rooms.Room` and `Rooms.InvitationToken` over repeatedly writing `MyApp.Rooms.Room` and `MyApp.Rooms.InvitationToken`.
+20. Read a callable's fully qualified name as one identifier, and include each piece of context only once.
+21. Do not repeat a subject already supplied by the module namespace; for example, prefer `Ideas.remove_unpopular/2` over `Ideas.remove_unpopular_ideas/2`.
+22. Include the subject when the containing namespace is broader and omitting it would be ambiguous; for example, prefer `Rooms.remove_unpopular_ideas/2` over `Rooms.remove_unpopular/2`.
+23. Apply the same rule to event names: namespace an event exactly once.
+24. In a flat event namespace, include a stable subject prefix such as `ideas_remove_unpopular`; when delegation already expands a local event to `ideas:tools:remove_unpopular`, name the local event only `remove_unpopular`.
+25. Judge naming at the final call site or by the fully expanded event name, and prefer the shortest name that remains unambiguous there.
 
 ## Stable Ordering
 

@@ -19,6 +19,28 @@
 2. Extract flow or form modules when interactions stop being trivial.
 3. Keep rendering, event coordination, and lower-level behavior at distinct abstraction levels.
 
+## Contextual Layout Ownership
+
+1. Keep layout that positions a child within its surrounding context in the parent or consuming template.
+2. The consuming context owns:
+   2.1. wrappers around sibling components
+   2.2. grid and flex composition
+   2.3. sibling ordering and alignment
+   2.4. gaps between children
+   2.5. contextual margins and width constraints
+   2.6. responsive placement relative to surrounding content
+3. A child component owns only its intrinsic rendering:
+   3.1. internal structure required for the component to function
+   3.2. internal spacing and typography
+   3.3. visual and interactive states
+   3.4. behavior that remains valid wherever the component is placed
+4. Do not move a contextual wrapper into a child module merely because the child owns the associated state, events, or delegated namespace.
+5. Move a wrapper into the child only when it is an invariant part of that component and should appear in every usage.
+6. Use this ownership test:
+   6.1. if markup answers "where does this component sit relative to its siblings?", it belongs to the parent
+   6.2. if markup answers "what does this component intrinsically contain or require?", it belongs to the component
+7. For example, keep a flex wrapper that positions a title beside an action button in the consuming LiveView; neither child should render that wrapper.
+
 ## Template And JS Rules
 
 1. Use HEEx correctly for attributes and blocks.
