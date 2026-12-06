@@ -228,6 +228,7 @@
     delta
     kitty
     kdePackages.kdenlive
+    kdePackages.qttools # needed by noctalia kde connect widget
     librewolf
     loupe
     lsof
