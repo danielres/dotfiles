@@ -1,58 +1,52 @@
 ---
 name: phoenix-ash-project
-description: Use when working in Phoenix LiveView plus Ash projects that should optimize for navigability, progressive disclosure, strong naming, small API surfaces, and clear responsibility boundaries. Follow the local project instructions first, then use this skill for architectural decisions, naming consistency, Ash actions and code interfaces, AshPhoenix forms, multitenant behavior, Igniter-assisted refactors, modal and focus issues, and maintainable LiveView structure.
+description: Apply Phoenix LiveView and Ash-specific guidance for actions, code interfaces, AshPhoenix forms, policies, multitenancy, resource changes, database boundaries, LiveView lifecycle, streams, hooks, and Igniter-assisted changes. Use alongside engineering-philosophy, which supplies the general architecture and maintainability principles.
 ---
 
 # Phoenix Ash Project
 
-## Start Here
+## Prerequisite
 
-1. Read local project instructions first:
-   1.1. `AGENTS.md` if present
-   1.2. `notes/OVERVIEW.md` or similar project notes if present
-2. Prefer local code inspection before speculation.
-3. Respect project-local conventions over global defaults when they conflict.
+1. Load and apply [engineering-philosophy](../engineering-philosophy/SKILL.md) before this skill.
+2. Treat this skill as a framework specialization. Keep framework-independent architecture, naming, ownership, and maintenance decisions in the general skill.
+3. Resolve guidance in this order:
+   3.1. explicit user directions
+   3.2. repository instructions and established project facts
+   3.3. framework correctness and constraints in this skill
+   3.4. defaults from `engineering-philosophy`
 
-## Core Principles
+## Start With The Project
 
-1. Optimize for long-term clarity and ease of re-entry.
-2. Make the codebase navigable from top-level intent to implementation detail.
-3. Prefer progressive disclosure:
-   3.1. top-level modules explain the big picture
-   3.2. extracted modules hold the detail work
-4. Favor small API surfaces and clear responsibility boundaries.
-5. Extract early when readability improves, but do not fragment the filesystem without a meaningful boundary.
-6. Use orchestration modules as maps and smaller doer modules for focused detail.
-7. Prefer strong naming, path-to-module symmetry, and API consistency across related module families.
+1. Read local project instructions and relevant project notes.
+2. Inspect the resource, domain, LiveView, component, and existing patterns involved before proposing a framework-level diagnosis.
+3. Distinguish intentional structure from rough or transitional code; presence alone does not make a pattern preferred.
+4. Use the repository-local Elixir, Erlang, Node.js, and package-manager toolchain.
+
+## Final Diff Review
+
+1. Apply the engineering-philosophy handoff review to each affected layer. Check that Ash owns queries and policy, the LiveView shows event flow and page composition, and shared components own reusable rendering. Use the existing LiveView guidance to review socket pipelines and reply tuples.
 
 ## Phoenix And LiveView
 
-1. Respect the project's layout, component, and HTML helper conventions.
-2. Never add inline `<script>` tags in HEEx.
-3. For state-driven client behavior, use hooks when `phx-mounted` is insufficient.
-4. Use stable DOM IDs for interactive elements.
-5. Prefer project patterns over generic Phoenix examples.
-6. LiveViews should mainly orchestrate and render.
-7. Extract form and interaction logic once it stops being trivial.
-8. In HEEx, prefer grouped `class={[...]}` chunks for scanability rather than one long class string.
-9. If a project already uses DaisyUI or a theme system, start with the existing component classes and add utility detail only when needed.
+1. Use the project’s layouts, components, helpers, design system, and JavaScript conventions.
+2. Keep LiveViews focused on LiveView lifecycle, event coordination, and rendering.
+3. Add a stable DOM ID only when a concrete production behavior requires it, such as a LiveView hook, stream container, JavaScript target, form association, or ARIA relationship. Do not add IDs preemptively or solely for testing.
+4. Never add inline `<script>` tags in HEEx.
+5. Use hooks when behavior must react to updates and `phx-mounted` is insufficient.
+6. Read [references/liveview.md](references/liveview.md) for lifecycle, focus, forms, streams, hooks, and HEEx-specific guidance.
 
 ## Ash
 
-1. Check whether the call site uses:
-   1.1. a resource action directly
-   1.2. a domain code interface
-   1.3. `AshPhoenix.Form`
-2. Verify exact argument shape before diagnosing validation failures.
-3. For tenant-aware resources, confirm the write path receives tenant and actor through the expected API.
-4. Prefer `scope: scope` when that is the established pattern in the project.
-5. Do not assume a helper persists data unless it clearly writes through an Ash action.
-6. Do not hand-write migrations for Ash-managed resource changes. Ash migrations are auto-generated from the resource DSL, so update the resource first, then generate and review the migration and snapshot files.
+1. Identify whether a call uses a resource action, domain code interface, or `AshPhoenix.Form` before reasoning about its contract.
+2. Verify exact arguments, accepted attributes, actor, tenant, and scope flow before diagnosing validation or relationship failures.
+3. Let Ash actions, policies, types, and constraints own domain validation and authorization.
+4. For Ash-managed schema changes, update only the Ash resource DSL. Migration and resource snapshot files are user-owned and completely off-limits: never create, generate, modify, format, rename, move, or delete them, whether they are tracked or untracked.
+5. Preserve migration and resource snapshot files that appear while work is in progress. They may be concurrent user changes; never infer that they are agent-generated from their timing or Git status. If they conflict with the task, stop and ask the user instead of touching them.
+6. Migration execution, database-backed test execution, and every other database mutation belong exclusively to the user; never perform them.
+7. Do not infer permission for migration or database operations from a request to implement a feature, change a resource, or complete a plan. Stop at the resource boundary and report what remains for the user to run.
+8. Read [references/ash.md](references/ash.md) for action calls, forms, multitenancy, policies, guards, queries, and database-boundary checks.
 
-## How To Route Yourself
+## Igniter
 
-1. Read `references/style.md` for architecture, naming, splitting rules, symmetry, readability conventions, and general examples.
-2. Read `references/ash.md` for code interfaces, forms, actor and tenant flow, multitenancy checks, and Ash-specific examples.
-3. Read `references/liveview.md` for lifecycle, hooks, rendering boundaries, extraction rules, and LiveView-specific examples.
-4. Read `references/igniter.md` when installing deps, upgrading deps, renaming functions, or planning refactors that Igniter can partially automate.
-5. Distinguish intentional structure from rough or transitional code before inferring conventions.
+1. Read [references/igniter.md](references/igniter.md) when installing or upgrading dependencies, renaming functions, or planning a refactor Igniter may partially automate.
+2. Inspect the project before assuming a specific Igniter task or option is available.
