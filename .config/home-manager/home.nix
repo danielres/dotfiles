@@ -246,6 +246,7 @@
     oh-my-fish
     oklch-color-picker
     # openshot-qt
+    pulseaudio
     pavucontrol
     powertop
     pyprland
