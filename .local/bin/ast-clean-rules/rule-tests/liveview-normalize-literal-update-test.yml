@@ -1,0 +1,16 @@
+id: liveview-normalize-literal-update
+valid:
+  - "socket = socket |> update(:editable, &(!&1))"
+  - "socket = update(socket, key, updater)"
+  - "socket = socket |> update(key, updater)"
+  - |
+    socket =
+      socket
+      |> update(:editable, &(!&1))
+      |> assign(status: :changed)
+invalid:
+  - "socket = update(socket, :editable, &(!&1))"
+  - |
+    socket =
+      socket
+      |> update(:editable, &(!&1))

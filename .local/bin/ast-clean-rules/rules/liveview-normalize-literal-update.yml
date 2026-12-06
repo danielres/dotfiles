@@ -1,0 +1,19 @@
+id: liveview-normalize-literal-update
+language: Elixir
+severity: warning
+message: Pipe the socket into update.
+note: Dynamic update keys are intentionally left unchanged.
+files:
+  - lib/lex_web/live/**/*.ex
+rule:
+  any:
+    - pattern: $SOCKET = update($SOCKET, $KEY, $UPDATER)
+    - all:
+        - pattern: $SOCKET = $SOCKET |> update($KEY, $UPDATER)
+        - regex: "\\n"
+constraints:
+  SOCKET:
+    regex: "^[a-z_][a-zA-Z0-9_]*$"
+  KEY:
+    regex: "^:[a-z_][a-zA-Z0-9_]*[!?]?$"
+fix: $SOCKET = $SOCKET |> update($KEY, $UPDATER)

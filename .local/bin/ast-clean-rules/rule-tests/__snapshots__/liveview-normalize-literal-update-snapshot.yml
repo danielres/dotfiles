@@ -1,0 +1,23 @@
+id: liveview-normalize-literal-update
+snapshots:
+  ? |
+    socket =
+      socket
+      |> update(:editable, &(!&1))
+  : fixed: |
+      socket = socket |> update(:editable, &(!&1))
+    labels:
+    - source: |-
+        socket =
+          socket
+          |> update(:editable, &(!&1))
+      style: primary
+      start: 0
+      end: 48
+  socket = update(socket, :editable, &(!&1)):
+    fixed: socket = socket |> update(:editable, &(!&1))
+    labels:
+    - source: socket = update(socket, :editable, &(!&1))
+      style: primary
+      start: 0
+      end: 42
