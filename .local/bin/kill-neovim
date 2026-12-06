@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+process=$(ps -C nvim -o pid=,rss= --sort=-rss | sed -n '1p')
+
+if [[ -z $process ]]; then
+  echo "No Neovim process found."
+  exit 1
+fi
+
+read -r pid rss <<< "$process"
+rss_mib=$((rss / 1024))
+
+echo "Killing Neovim PID $pid (${rss_mib} MiB RSS)"
+kill -KILL -- "$pid"
