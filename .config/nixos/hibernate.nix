@@ -1,7 +1,5 @@
 # hibernate.nix
 
-{ pkgs, ... }:
-
 {
 #   # logind advertises hibernate
 #   services.logind.settings.Login = ''
@@ -18,17 +16,5 @@
         return polkit.Result.YES;
     });
   '';
-
-  # extension package
-  environment.systemPackages = with pkgs;
-    [ gnomeExtensions.hibernate-status-button ];
-
-  # dconf entry that turns the extension on
-  programs.dconf.enable = true;
-
-  programs.dconf.profiles.user.databases = [{
-    settings."org/gnome/shell".enabled-extensions =
-      [ "hibernate-status-button@github.com" ];
-  }];
 }
 
