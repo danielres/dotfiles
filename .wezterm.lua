@@ -35,7 +35,7 @@ config.inactive_pane_hsb = {
 
 -- Leader & shell
 config.leader = { key = "Space", mods = "SHIFT", timeout_milliseconds = 1000 }
-config.enable_wayland = false
+config.enable_wayland = true
 config.default_prog = { "fish", "-l" }
 
 -- ----- Keymaps -----
