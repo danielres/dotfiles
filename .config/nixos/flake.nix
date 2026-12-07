@@ -22,6 +22,11 @@
       # THIS IS IMPORTANT - Mismatched system dependencies will lead to crashes and other issues.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel";
+    };
+
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,6 +36,10 @@
     noctalia-qs = {
       url = "github:noctalia-dev/noctalia-qs";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    noctaliaV5 = {
+      url = "github:noctalia-dev/noctalia";
     };
   };
 
@@ -60,6 +69,7 @@
             ./system-packages.nix
             ./configuration.nix
             ./hyprland-greetd.nix
+            ./umbriel.nix
             # ./niri-greetd.nix
             # ./mangowc.nix
             ./kde-connect.nix

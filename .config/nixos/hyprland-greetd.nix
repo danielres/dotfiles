@@ -1,6 +1,14 @@
 # hyprland-greetd.nix
 
-{ pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  waylandSessions = "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
+in
 {
   programs.hyprland = {
     enable = true;
@@ -18,8 +26,8 @@
 
   # Keyring --------
   programs.seahorse.enable = true; # GUI to inspect/change keyrings
-  programs.dms-shell.enable = true;
-  programs.dms-shell.quickshell.package = inputs.quickshell.packages.${pkgs.system}.quickshell;
+  # programs.dux-shell.enable = true;
+  # programs.dux-shell.quickshell.package = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.quickshell;
 
   # Start gnome keyring via PAM
   # - for greetd/tuigreet on Hyprland:
@@ -33,7 +41,7 @@
   services.greetd = {
     enable = true;
     settings.default_session = {
-      command = "${pkgs.tuigreet}/bin/tuigreet --time --user-menu --remember-session --remember --cmd Hyprland";
+      command = "${pkgs.tuigreet}/bin/tuigreet --time --user-menu --remember-session --remember --cmd Hyprland --sessions ${waylandSessions}";
       user = "daniel";
     };
   };
