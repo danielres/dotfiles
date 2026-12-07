@@ -46,27 +46,27 @@ in
     # hyprlandPlugins.hyprexpo
     # hyprlandPlugins.hyprspace
 
-    hypridle
-    hyprpaper
-    hyprpicker
-    hyprsunset
+    # hypridle
+    # hyprpaper
+    # hyprpicker
+    # hyprsunset
     libnotify
     networkmanager_dmenu
     nordzy-cursor-theme
     arc-icon-theme
-    nwg-displays
-    nwg-look
+    # nwg-displays
+    # nwg-look
     playerctl
     slurp
     swayimg
     swaynotificationcenter
     syshud
-    waybar
+    # waybar
     wttrbar
     # wasistlos
     wl-clipboard
     wlogout
-    wofi
+    # wofi
     wtype # needed by voice-dictate
   ];
 

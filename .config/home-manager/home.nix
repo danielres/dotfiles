@@ -2,7 +2,6 @@
 
 { pkgs, inputs, ... }:
 {
-  # TODO: update to 26.11
   home.stateVersion = "26.11";
   home.sessionVariables = {
     GTK_THEME = "Adwaita:dark";
@@ -91,6 +90,9 @@
                   echo 'V '
           end
       end
+
+      mise activate fish | source
+      mise activate --shims
     '';
 
     shellAliases = { };
@@ -170,13 +172,13 @@
   home.packages = with pkgs; [
     ack
     ast-grep
-    audacity
+    # audacity
     bat
     # bat-extras.core
     brave
     bubblewrap # part of codex sandboxing prerequisites
     cargo
-    calibre
+    # calibre
     celluloid
     chromium
     cloudflared
@@ -186,11 +188,11 @@
     difftastic
     direnv
     discord
-    dissent
+    # dissent
     dotenv-cli
     easyeffects
     evtest
-    #   duf # disk usage/free utility
+    duf # disk usage/free utility
     #   eza # a better `ls`
     #   fd # "find" for files
     file-roller
@@ -199,8 +201,8 @@
     fzf
     gh
     gimp3-with-plugins
-    go
-    gthumb
+    # go
+    # gthumb
     #   glow # terminal markdown viewer
     gnome-control-center
     # gnomeExtensions.bitcoin-markets
@@ -216,9 +218,9 @@
     # gnomeExtensions.memento-mori
     # gnomeExtensions.middle-click-to-close-in-overview
     # gnomeExtensions.pop-shell
-    gnome-tweaks
-    gnumake
-    google-chrome
+    # gnome-tweaks
+    # gnumake
+    # google-chrome
     gtk3
     home-assistant-cli
     htop
@@ -227,16 +229,19 @@
     lazygit
     delta
     kitty
-    kdePackages.kdenlive
+    # kdePackages.kdenlive
     kdePackages.qttools # needed by noctalia kde connect widget
     librewolf
     loupe
     lsof
     lxqt.lxqt-policykit
+    mise
+    mitmproxy # for context-len in any cases
     mpv
     #   mesa-demos
     nautilus-open-any-terminal
     ncdu
+    nix-sweep
     fastfetch
     makima
     nixd
@@ -246,6 +251,7 @@
     obsidian
     oh-my-fish
     oklch-color-picker
+    # ollama
     # openshot-qt
     pulseaudio
     pavucontrol
@@ -266,32 +272,33 @@
     stow
     sqlite
     sqlitestudio
-    svp
     tailwindcss-language-server
     telegram-desktop
-    television
+    # svp
+    # television
     tldr
     tree-sitter
     unzip
     valent # Kde connect built on gnome
-    vectorcode
+    # vectorcode
     veracrypt
-    vidcutter
-    vlc
+    # vidcutter
+    # vlc
     wezterm
     wev
     wl-clipboard
     wl-color-picker
     wlr-randr
-    xnviewmp
+    # xnviewmp
     # xsel
+    xterm
     # youtube-music
     pear-desktop
-    yt-dlp
+    # yt-dlp
     ytmdl
-    zathura
-    zathuraPkgs.zathura_pdf_mupdf
-    zellij # for nvim sidekick
+    # zathura
+    # zathuraPkgs.zathura_pdf_mupdf
+    # zellij # for nvim sidekick
     zoxide
     # zrythm
   ];
