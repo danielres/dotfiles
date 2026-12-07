@@ -24,7 +24,7 @@ files = ["outputs.toml"]
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-# autostart = ["noctalia", "kitty"]
+autostart = ["noctalia"]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
@@ -46,9 +46,9 @@ files = ["outputs.toml"]
 # `umbriel outputs`.
 # https://docs.noctalia.dev/umbriel/configuration/#events
 #
-# [events]
-# lid_close = "umbriel msg output-disable eDP-1"
-# lid_open = "umbriel msg output-enable eDP-1"
+[events]
+lid_close = "umbriel msg output-disable eDP-1"
+lid_open = "umbriel msg output-enable eDP-1"
 
 # ==============================================================================
 # Screencast
@@ -80,8 +80,11 @@ files = ["outputs.toml"]
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
+[appearance]
+corner_radius = 0
+
 [appearance.blur]
-radius = 3
+radius = 7
 
 # Applications using ext_background_effect_v1 ask for blur on their own surface.
 # Set to false to ignore their requests by default; window rules can override it.
@@ -208,8 +211,18 @@ options = "caps:swapescape"
 # Actions: https://docs.noctalia.dev/umbriel/actions/
 [keybinds]
 
+"Ctrl+Alt+H" = { action = "spawn ydotool key 105:1 105:0", repeat = false } # Left
+"Ctrl+Alt+J" = { action = "spawn ydotool key 108:1 108:0", repeat = false } # Down
+"Ctrl+Alt+K" = { action = "spawn ydotool key 103:1 103:0", repeat = false } # Up
+"Ctrl+Alt+L" = { action = "spawn ydotool key 106:1 106:0", repeat = false } # Right
+
+"Mod+O" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+P" = { action = "spawn jsonmenu projects", repeat = false }
+"Mod+Shift+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+E" = { action = "spawn nautilus", repeat = false }
+
 # Applications and session
-"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+T" = { action = "spawn wezterm", repeat = false }
 "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
@@ -232,19 +245,24 @@ options = "caps:swapescape"
 "Mod+Down" = "window-focus-down"
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
 "Mod+Shift+Left" = "column-move-left"
 "Mod+Shift+Down" = "window-move-down"
 "Mod+Shift+Up" = "window-move-up"
 "Mod+Shift+Right" = "column-move-right"
 
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+h" = "column-move-left"
+"Mod+Shift+j" = "window-move-down"
+"Mod+Shift+k" = "window-move-up"
+"Mod+Shift+l" = "column-move-right"
+
 # Window state and layout
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+Z" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+Z" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
@@ -255,23 +273,27 @@ options = "caps:swapescape"
 "Mod+Equal" = "window-modify-primary-extent +0.02"
 "Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
 "Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+Comma" = "window-consume-left"
-"Mod+Period" = "window-consume-right"
-"Mod+Ctrl+Comma" = "window-consume-from-left"
-"Mod+Ctrl+Period" = "window-consume-from-right"
+# "Mod+Comma" = "window-consume-left"
+# "Mod+Period" = "window-consume-right"
+# "Mod+Ctrl+Comma" = "window-consume-from-left"
+# "Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+Ctrl+Comma" = "window-consume-left"
+"Mod+Ctrl+Period" = "window-consume-right"
 # Needs layout.mode = "dwindle".
 # "Mod+Alt+T" = "layout-toggle-split"
 "Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Alt+Right" = "column-focus-tab-next"
 "Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+l" = "column-focus-tab-next"
+"Mod+Alt+h" = "column-focus-tab-previous"
 "Mod+WheelUp" = "window-focus-left"
 "Mod+WheelDown" = "window-focus-right"
 # Magnify the output under the pointer, following it.
 "Mod+Ctrl+WheelUp" = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
-"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+X" = { action = "overview-toggle", repeat = false }
 # Optional live window overview, independent of the workspace overview.
-# "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Shift+X" = { action = "overview-toggle spread", repeat = false }
 
 # Workspaces
 # Move the whole workspace, retaining its name, layout, and windows.
@@ -280,6 +302,11 @@ options = "caps:swapescape"
 # "Mod+Ctrl+W" = "workspace-move-to-output current WEB --output DP-1"
 # Swap the active workspace's windows with workspace 3, keeping their layout. Names stay in place.
 # "Mod+Ctrl+3" = "workspace-swap 3"
+"Mod+Comma"  = "workspace-previous"  
+"Mod+Period" = "workspace-next"
+"Mod+Shift+Comma"  = "window-move-to-workspace-previous"  
+"Mod+Shift+Period" = "window-move-to-workspace-next"
+
 "Mod+1" = "workspace-switch 1"
 "Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3"
@@ -287,8 +314,8 @@ options = "caps:swapescape"
 "Mod+5" = "workspace-switch 5"
 "Mod+6" = "workspace-switch 6"
 "Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
+# "Mod+8" = "workspace-switch 8"
+# "Mod+9" = "workspace-switch 9"
 "Mod+Shift+1" = "window-move-to-workspace 1"
 "Mod+Shift+2" = "window-move-to-workspace 2"
 "Mod+Shift+3" = "window-move-to-workspace 3"
@@ -296,14 +323,14 @@ options = "caps:swapescape"
 "Mod+Shift+5" = "window-move-to-workspace 5"
 "Mod+Shift+6" = "window-move-to-workspace 6"
 "Mod+Shift+7" = "window-move-to-workspace 7"
-"Mod+Shift+8" = "window-move-to-workspace 8"
-"Mod+Shift+9" = "window-move-to-workspace 9"
+# "Mod+Shift+8" = "window-move-to-workspace 8"
+# "Mod+Shift+9" = "window-move-to-workspace 9"
 
 # Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Shift+8" = { action = "window-move-to-scratchpad music", repeat = false }
+"Mod+8" = "scratchpad-toggle music"
+"Mod+Ctrl+8" = { action = "window-restore-from-scratchpad music", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next music"
 
 # ==============================================================================
 # Layout
@@ -312,8 +339,9 @@ options = "caps:swapescape"
 # their most recently focused row when focus leaves and later returns.
 # https://docs.noctalia.dev/umbriel/layout/
 [layout]
-mode = "dwindle" # "scrolling", "dwindle", "master", or "stacking".
+mode = "master" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
+gap = 0
 
 # What a tiled or stacking window's own maximize button does: "column" uses
 # normal layout maximize; "edges" fills the usable area without struts, gaps,
@@ -338,20 +366,21 @@ default_extent_fraction = 0.5
 # windows stacked beside it; Mod+Shift+J/K move a tab out of its group or a
 # window into one. Click, scroll, or drag a title to switch, reorder, or pull it
 # out.
-# [layout.tabs]
-# default_display = "normal"
-# new_tab_position = "after_active"
+[layout.tabs]
+default_display = "normal"
+new_tab_position = "after_active"
+wrap_focus = false
 # middle_click_closes = true
 #
-# [appearance.tab_bar]
-# style = "titles"         # "indicator" draws thin slots without titles
-# height = 24
-# gap = -1                 # space between bar and window; -1 follows layout.gap
-# font = "sans 10"
-# visible = true           # false hides every bar; tabs keep working
-# hide_when_single = false
-# max_tabs = 6            # show at most 6 slots; more tabs scroll
-# overflow = "scroll"      # or "shrink" to fit every tab
+[appearance.tab_bar]
+style = "titles"         # "indicator" draws thin slots without titles
+height = 24
+gap = 0                 # space between bar and window; -1 follows layout.gap
+font = "sans 10"
+visible = true           # false hides every bar; tabs keep working
+hide_when_single = false
+max_tabs = 6            # show at most 6 slots; more tabs scroll
+overflow = "scroll"      # or "shrink" to fit every tab
 
 # ==============================================================================
 # Window rules
@@ -453,9 +482,9 @@ default_pinned = true
 # default_scrolling_extent = 1
 
 # Named scratchpads can launch an application when toggled while empty.
-# [[scratchpad]]
-# name = "music"
-# spawn_when_empty = "spotify"
+[[scratchpad]]
+name = "music"
+spawn_when_empty = "pear-desktop"
 # Hide the scratchpad when its last window closes, so the next toggle relaunches.
 # hide_when_empty = true
 # Preserve each window's current size proportions when moving between monitors.
@@ -463,19 +492,20 @@ default_pinned = true
 # A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
 # modal = false
 # A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
-# sticky = true
+sticky = false
 # Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
-# layout.mode = "dwindle"
+layout.mode = "master"
+# layout.gap = 20
 
 # [[window_rule]]
 # match.app_id = "^spotify$"
 # default_scratchpad = "music"
 
 # Give scratchpad windows their own border colors.
-# [[window_rule]]
-# match.is_scratchpad = true
-# border_color_focused = "#E5C07BFF"
-# border_color_unfocused = "#5C4A2AFF"
+[[window_rule]]
+match.is_scratchpad = true
+border_color_focused = "#E5C07BFF"
+border_color_unfocused = "#5C4A2AFF"
 
 # Hide enabled title bars only while a window is maximized to edges.
 # [[window_rule]]
@@ -483,10 +513,10 @@ default_pinned = true
 # title_bar = "off"
 
 # Frame the window being screencast; viewers never see the frame.
-# [[window_rule]]
-# match.is_cast_target = true
-# border_color_focused = "#40C057FF"
-# border_color_unfocused = "#40C057FF"
+[[window_rule]]
+match.is_cast_target = true
+border_color_focused = "#40C057FF"
+border_color_unfocused = "#40C057FF"
 
 # Leave an application that draws its own corners and shadow undecorated.
 # [[window_rule]]
@@ -498,6 +528,13 @@ default_pinned = true
 # ==============================================================================
 # Layer rules
 # https://docs.noctalia.dev/umbriel/layer-rules/
+
+[[layer_rule]]
+match.namespace = "fuzzel"
+blur = true
+blur_ignore_alpha = 0.4
+blur_optimized = false
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
@@ -518,9 +555,10 @@ blur_optimized = false
 # Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
 # Animation: https://docs.noctalia.dev/umbriel/animation/
 #
-# [overview]
+[overview]
 # titles = true # Window title along the bottom of each card.
-# close_buttons = true # Close button on each card.
+close_buttons = true # Close button on each card.
+shortcut_keys = "1234567890"
 #
 # Optional window overview preferences. all_outputs = true gathers windows on
 # the invoking screen; false keeps each monitor's windows on their own screen.
