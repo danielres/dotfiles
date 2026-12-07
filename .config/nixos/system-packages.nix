@@ -6,6 +6,8 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   programs.nix-ld.enable = true;
 
+  programs.ydotool.enable = true;
+
   environment.variables.EDITOR = "nvim";
 
   environment.systemPackages = with pkgs; [

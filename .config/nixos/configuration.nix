@@ -174,6 +174,7 @@
       "networkmanager"
       "wheel"
       "input"
+      "ydotool"
     ];
   };
 
